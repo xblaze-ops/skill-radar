@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | SkillRadar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/polish.css">
+
+    <style>
+        /* =================================
+           UNIVERSAL NAVBAR
+        ================================= */
+
+        #guestButtons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #accountInfo {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .account-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #6555c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        #accountName {
+            color: #b9bbca;
+            font-weight: 600;
+        }
+
+        /* =================================
+           PROFILE PAGE
+        ================================= */
+
+        body {
+            margin: 0;
+            background: #090a11 !important;
+            color: #f4f5fb !important;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .profile-heading {
+            margin-bottom: 25px;
+        }
+
+        .profile-heading h1 {
+            color: #f5f3ff;
+            font-size: clamp(28px,4vw,36px);
+            margin-bottom: 10px;
+        }
+
+        .profile-heading p {
+            color: #a5a9b8;
+            line-height: 1.6;
+        }
+
+        .profile-card {
+            background: linear-gradient(145deg,#191a29,#11121d);
+            border: 1px solid rgba(167,139,250,.22);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.20);
+        }
+
+        .profile-card h3 {
+            color: #e5ddff;
+            font-size: 19px;
+            margin: 0 0 22px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            min-width: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #282b40;
+            border: 2px solid rgba(167,139,250,.4);
+        }
+
+        .profile-header h2 {
+            color: #f5f3ff;
+            margin: 0 0 7px;
+            font-size: 22px;
+        }
+
+        .profile-header p {
+            color: #a5a9b8;
+            margin: 0;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-fields {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #d9d7e9;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid rgba(167,139,250,.22);
+            border-radius: 9px;
+            background: #101321;
+            color: #f4f5fb;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167,139,250,.12);
+        }
+
+        .field input::placeholder,
+        .field textarea::placeholder {
+            color: #73798e;
+        }
+
+        .field select option {
+            background: #151624;
+            color: #f4f5fb;
+        }
+
+        .field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .readonly {
+            background: #1b1d2c !important;
+            color: #9298aa !important;
+            cursor: not-allowed;
+        }
+
+        /* =================================
+           BUTTONS
+        ================================= */
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .profile-container .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .save-btn {
+            background: linear-gradient(110deg,#7656e9,#6879e9);
+            color: white;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(118,86,233,.25);
+        }
+
+        .save-btn:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+        }
+
+        .cancel-btn {
+            background: #292c3e;
+            color: #e5e7eb;
+            border: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .cancel-btn:hover {
+            background: #35384c;
+        }
+
+        #profileMessage {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #5eead4;
+            line-height: 1.5;
+        }
+
+        /* =================================
+           RESPONSIVE
+        ================================= */
+
+        @media(max-width:650px) {
+
+            .profile-container {
+                margin: 25px auto;
+                padding: 15px;
+            }
+
+            .profile-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .profile-card {
+                padding: 18px;
+            }
+
+            .profile-header {
+                gap: 13px;
+            }
+
+            .profile-avatar {
+                width: 68px;
+                height: 68px;
+                min-width: 68px;
+            }
+
+            .profile-header h2 {
+                font-size: 18px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- UNIVERSAL HOMEPAGE NAVBAR -->
+
+    <nav class="navbar">
+        <div class="container nav-content">
+
+            <a href="../index.html" class="logo">
+                Skill<span>Radar.</span>
+            </a>
+
+            <button
+                class="mobile-menu"
+                id="menuToggle"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="../index.html">Home</a>
+                <a href="careers.html">Careers</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="roadmap.html">Roadmap</a>
+                <a href="profile.html" class="active">Profile</a>
+                <a href="../index.html#how-it-works">How It Works</a>
+                <a href="about.html">About</a>
+
+                <div id="guestButtons">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="loginBtn"
+                    >
+                        Login
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="registerBtn"
+                    >
+                        Register →
+                    </button>
+
+                </div>
+
+                <div id="accountInfo">
+
+                    <a
+                        href="profile.html"
+                        class="account-profile-link"
+                        aria-label="Open your SkillRadar profile"
+                    >
+                        <span class="account-avatar" id="accountAvatar">U</span>
+                        <span id="accountName"></span>
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        id="logoutBtn"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- PROFILE CONTENT -->
+
+    <main class="profile-container">
+
+        <div class="profile-heading">
+            <h1>My Profile</h1>
+            <p>
+                Manage your personal, academic and professional information.
+            </p>
+        </div>
+
+        <form id="profileForm">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <section class="profile-card">
+
+                <div class="profile-header">
+
+                    <img
+                        id="profilePicture"
+                        class="profile-avatar"
+                        src="https://placehold.co/100x100?text=User"
+                        alt="Profile picture"
+                    >
+
+                    <div>
+                        <h2 id="profileDisplayName">Loading...</h2>
+                        <p id="profileDisplayEmail"></p>
+                    </div>
+
+                </div>
+
+                <h3>Personal Information</h3>
+
+                <div class="profile-fields">
+
+                    <div class="field">
+                        <label for="full_name">Full Name *</label>
+                        <input
+                            id="full_name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input
+                            id="email"
+                            type="email"
+                            class="readonly"
+                            readonly
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Contact Number</label>
+                        <input
+                            id="phone"
+                            type="tel"
+                            maxlength="20"
+                            placeholder="Enter contact number"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="location">City / Location</label>
+                        <input
+                            id="location"
+                            maxlength="100"
+                            placeholder="Enter your city"
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACADEMIC INFORMATION -->
+
+            <section class="profile-card">
+
+                <h3>Academic Information</h3>
+
+                <div class="profile-fields">
+
+                    <div class="field full">
+                        <label for="college">College / University</label>
+                        <input
+                            id="college"
+                            maxlength="150"
+                            placeholder="Enter college name"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Course / Degree</label>
+                        <input
+                            id="course"
+                            maxlength="100"
+                            placeholder="e.g. B.Tech Computer Science"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="study_year">Current Year</label>
+
+                        <select id="study_year">
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                            <option>5th Year</option>
+                            <option>Graduate</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFESSIONAL INFORMATION -->
+
+            <section class="profile-card">
+
+                <h3>Professional Information</h3>
+
+                <div class="profile-fields">
+
+                    <div class="field">
+                        <label for="linkedin">LinkedIn Profile</label>
+                        <input
+                            id="linkedin"
+                            type="url"
+                            maxlength="250"
+                            placeholder="https://linkedin.com/in/username"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="github">GitHub Profile</label>
+                        <input
+                            id="github"
+                            type="url"
+                            maxlength="250"
+                            placeholder="https://github.com/username"
+                        >
+                    </div>
+
+                    <div class="field full">
+                        <label for="bio">About Me</label>
+                        <textarea
+                            id="bio"
+                            maxlength="500"
+                            placeholder="Tell us about yourself, your interests and career goals..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+
+                    <button
+                        type="button"
+                        id="cancelButton"
+                        class="btn cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="saveButton"
+                        class="btn save-btn"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+                <p
+                    id="profileMessage"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+        </form>
+
+    </main>
+
+
+    <!-- ORIGINAL PROFILE JAVASCRIPT -->
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/profile.js"></script>
+
+
+    <!-- NAVBAR FUNCTIONALITY -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const token = localStorage.getItem("token");
+            const savedUser = localStorage.getItem("user");
+
+            const guestButtons = document.getElementById("guestButtons");
+            const accountInfo = document.getElementById("accountInfo");
+
+            // ACCOUNT DISPLAY
+
+            if (token && savedUser) {
+
+                try {
+
+                    const user = JSON.parse(savedUser);
+                    const name = user.full_name || user.name || "User";
+
+                    guestButtons.style.display = "none";
+                    accountInfo.style.display = "flex";
+
+                    document.getElementById("accountName").textContent =
+                        "Hi, " + name;
+
+                    document.getElementById("accountAvatar").textContent =
+                        name.charAt(0).toUpperCase();
+
+                } catch (error) {
+
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+
+                    guestButtons.style.display = "flex";
+                    accountInfo.style.display = "none";
+
+                    console.warn("Unable to read user profile", error);
+
+                }
+
+            } else {
+
+                guestButtons.style.display = "flex";
+                accountInfo.style.display = "none";
+
+            }
+
+
+            // LOGIN
+
+            document.getElementById("loginBtn")
+                .addEventListener("click", function () {
+                    window.location.href = "../index.html";
+                });
+
+
+            // REGISTER
+
+            document.getElementById("registerBtn")
+                .addEventListener("click", function () {
+                    window.location.href = "../index.html";
+                });
+
+
+            // LOGOUT
+
+            document.getElementById("logoutBtn")
+                .addEventListener("click", function () {
+
+                    if (
+                        window.api &&
+                        typeof window.api.clearSession === "function"
+                    ) {
+                        window.api.clearSession();
+                    } else {
+                        localStorage.removeItem("token");
+                        localStorage.removeItem("user");
+                    }
+
+                    window.location.href = "../index.html";
+
+                });
+
+
+            // MOBILE MENU
+
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+
+                menuToggle.addEventListener("click", function () {
+                    navLinks.classList.toggle("active");
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

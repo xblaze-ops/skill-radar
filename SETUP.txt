@@ -1,0 +1,10 @@
+SKILLRADAR - COMPLETE PROJECT
+
+1. Extract this folder.
+2. Backend: open terminal in SkillRadar/backend. Run npm install (if node_modules absent).
+3. Put your MongoDB URI and JWT secret in backend/.env (do not share this file). If your existing .env is backed up, reuse it.
+4. Run npm run dev in backend.
+5. Open the frontend with VS Code Live Server (recommended port 5500).
+6. Register/login, browse careers, complete the skill assessment, view dashboard and roadmap.
+
+This archive excludes backend/.env and node_modules. Your existing credentials are not included. Career catalog and assessments are still backed by the configured MongoDB database.

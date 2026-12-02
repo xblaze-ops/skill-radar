@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Careers | SkillRadar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/careers.css">
+    <link rel="stylesheet" href="../css/polish.css">
+
+    <style>
+        /* HOMEPAGE NAVBAR ACCOUNT STYLING */
+
+        #guestButtons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #accountInfo {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .account-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #6555c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        #accountName {
+            color: #b9bbca;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="career-discovery-page">
+
+<!-- SKILLRADAR HOMEPAGE NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="../index.html" class="logo">
+            Skill<span>Radar.</span>
+        </a>
+
+        <button class="mobile-menu"
+                id="menuToggle"
+                aria-label="Open menu">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="../index.html">Home</a>
+            <a href="careers.html" class="active">Careers</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="profile.html">Profile</a>
+            <a href="../index.html#how-it-works">How It Works</a>
+            <a href="about.html">About</a>
+
+            <div id="guestButtons">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="loginBtn">
+                    Login
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="registerBtn">
+                    Register →
+                </button>
+
+            </div>
+
+            <div id="accountInfo">
+
+                <a href="profile.html"
+                   class="account-profile-link"
+                   aria-label="Open your SkillRadar profile">
+
+                    <span class="account-avatar" id="accountAvatar">U</span>
+                    <span id="accountName"></span>
+
+                </a>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- CAREER DISCOVERY PAGE -->
+<main class="career-main">
+
+    <div class="career-shell">
+
+        <section class="career-hero">
+
+            <div class="career-kicker">
+                <span class="kicker-dot"></span>
+                CAREER INTELLIGENCE
+            </div>
+
+            <h1>
+                Find the work.<br>
+                <span>Map your edge.</span>
+            </h1>
+
+            <p>
+                Explore careers across industries. SkillRadar will help
+                you understand what each path demands and where to grow.
+            </p>
+
+            <div class="career-search-wrap">
+
+                <span class="search-glyph">⌕</span>
+
+                <input
+                    id="careerSearch"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Search any career — e.g. Mechanical Engineer, HR, Doctor…"
+                >
+
+                <button id="clearSearch" aria-label="Clear search">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="search-hint">
+                Try a job title, field or keyword
+            </div>
+
+            <div class="career-filter-row" id="categoryFilters"></div>
+
+        </section>
+
+
+        <section class="career-results-head">
+
+            <div>
+                <div class="career-kicker">
+                    EXPLORE YOUR OPTIONS
+                </div>
+
+                <h2 id="resultsTitle">
+                    Career paths
+                </h2>
+            </div>
+
+            <span id="careerCount" class="results-count"></span>
+
+        </section>
+
+
+        <div id="careerList" class="career-discovery-grid">
+            <div class="career-loading">
+                Loading career intelligence…
+            </div>
+        </div>
+
+
+        <div class="career-custom-note" id="customCareerNote" hidden>
+
+            <span>↗</span>
+
+            <div>
+                <strong>Can't find your role?</strong>
+
+                <p>
+                    Try different keywords or a related title.
+                    Custom job-description analysis is coming in the next build.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/api.js"></script>
+<script src="../js/careers.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // DISPLAY USER ACCOUNT
+    const token = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
+
+    const guestButtons = document.getElementById("guestButtons");
+    const accountInfo = document.getElementById("accountInfo");
+
+    if (token && savedUser) {
+
+        try {
+
+            const user = JSON.parse(savedUser);
+            const name = user.full_name || user.name || "User";
+
+            guestButtons.style.display = "none";
+            accountInfo.style.display = "flex";
+
+            document.getElementById("accountName").textContent =
+                "Hi, " + name;
+
+            document.getElementById("accountAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        } catch (error) {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            guestButtons.style.display = "flex";
+            accountInfo.style.display = "none";
+
+        }
+
+    } else {
+
+        guestButtons.style.display = "flex";
+        accountInfo.style.display = "none";
+
+    }
+
+
+    // LOGIN BUTTON
+    document.getElementById("loginBtn").addEventListener("click", function () {
+        window.location.href = "../index.html";
+    });
+
+
+    // REGISTER BUTTON
+    document.getElementById("registerBtn").addEventListener("click", function () {
+        window.location.href = "../index.html";
+    });
+
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+
+        if (window.api && typeof window.api.clearSession === "function") {
+            window.api.clearSession();
+        } else {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+        }
+
+        window.location.href = "../index.html";
+
+    });
+
+
+    // MOBILE MENU
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>

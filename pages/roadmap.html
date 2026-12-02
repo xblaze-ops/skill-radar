@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Roadmap | SkillRadar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/polish.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #090a11 !important;
+            color: #f4f5fb !important;
+        }
+
+        /* NAVBAR */
+
+        #guestButtons,
+        #accountInfo {
+            align-items: center;
+            gap: 10px;
+        }
+
+        #guestButtons {
+            display: flex;
+        }
+
+        #accountInfo {
+            display: none;
+        }
+
+        .account-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .account-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #6555c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        #accountName {
+            color: #b9bbca;
+            font-weight: 600;
+        }
+
+        /* PAGE */
+
+        .roadmap-section {
+            min-height: 100vh;
+            padding: 55px 0 85px;
+            background:
+                radial-gradient(
+                    ellipse at 10% 10%,
+                    rgba(118,86,233,.12),
+                    transparent 42%
+                ),
+                radial-gradient(
+                    ellipse at 90% 30%,
+                    rgba(30,190,175,.06),
+                    transparent 40%
+                ),
+                #090a11 !important;
+        }
+
+        .roadmap-container {
+            width: min(100% - 40px, 1000px);
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+
+        .roadmap-heading {
+            padding: 35px;
+            margin-bottom: 30px;
+            background: linear-gradient(145deg, #191b2b, #111320);
+            border: 1px solid rgba(167,139,250,.2);
+            border-radius: 20px;
+        }
+
+        .roadmap-eyebrow {
+            color: #a78bfa;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-heading h1 {
+            color: #f5f3ff;
+            font-size: clamp(27px, 4vw, 38px);
+            margin: 0 0 12px;
+        }
+
+        .roadmap-heading p {
+            color: #a5a9b8;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ROADMAP LIST */
+
+        #roadmapList {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 16px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            color: #b7bbcb;
+        }
+
+        /* ROADMAP CARDS */
+
+        #roadmapList .roadmap-item {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: flex-start !important;
+            gap: 20px !important;
+
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: unset !important;
+
+            padding: 26px !important;
+            margin: 0 !important;
+
+            background: #171927 !important;
+            border: 1px solid #303349 !important;
+            border-radius: 16px !important;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,.16) !important;
+
+            position: relative !important;
+            overflow: visible !important;
+
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        /* REMOVE OLD TIMELINE DECORATIONS */
+
+        #roadmapList .roadmap-item::before,
+        #roadmapList .roadmap-item::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        /* NUMBER BADGE */
+
+        #roadmapList .roadmap-marker {
+            position: relative !important;
+            flex: 0 0 46px !important;
+
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            width: 46px !important;
+            min-width: 46px !important;
+            height: 46px !important;
+            min-height: 46px !important;
+
+            padding: 0 !important;
+            margin: 0 !important;
+
+            border-radius: 13px !important;
+            background: linear-gradient(135deg, #7656e9, #a78bfa) !important;
+            color: #ffffff !important;
+
+            border: none !important;
+            box-shadow: 0 5px 18px rgba(118,86,233,.25) !important;
+
+            font-size: 16px !important;
+            font-weight: 800 !important;
+        }
+
+        /* CONTENT - NO INNER CARD */
+
+        #roadmapList .roadmap-content {
+            display: block !important;
+            flex: 1 1 auto !important;
+
+            width: auto !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            height: auto !important;
+
+            padding: 0 !important;
+            margin: 0 !important;
+
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            outline: none !important;
+
+            color: #e9eaf3 !important;
+            overflow-wrap: anywhere;
+        }
+
+        #roadmapList .roadmap-content h3 {
+            color: #ffffff !important;
+            font-size: 21px !important;
+            font-weight: 700 !important;
+            line-height: 1.4 !important;
+            margin: 5px 0 10px !important;
+        }
+
+        #roadmapList .roadmap-content p {
+            color: #b7bbcb !important;
+            font-size: 14px !important;
+            line-height: 1.8 !important;
+            margin: 12px 0 !important;
+        }
+
+        #roadmapList .roadmap-content strong {
+            color: #e5ddff !important;
+        }
+
+        /* SKILL METRICS */
+
+        #roadmapList .roadmap-metrics {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 12px !important;
+            margin: 20px 0 !important;
+        }
+
+        #roadmapList .roadmap-metric {
+            display: block !important;
+            min-width: 0 !important;
+            padding: 15px !important;
+
+            background: #202336 !important;
+            border: 1px solid #303349 !important;
+            border-radius: 12px !important;
+        }
+
+        #roadmapList .roadmap-metric span {
+            display: block;
+            color: #9298aa;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        #roadmapList .roadmap-metric strong {
+            display: block;
+            color: #c4b5fd !important;
+            font-size: 19px;
+        }
+
+        /* PROGRESS BAR */
+
+        #roadmapList .roadmap-gap-bar {
+            height: 7px !important;
+            width: 100% !important;
+            background: #303349 !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+            margin: 18px 0 !important;
+        }
+
+        #roadmapList .roadmap-gap-fill {
+            height: 100% !important;
+            background: linear-gradient(90deg, #8b72f5, #36cfc1) !important;
+            border-radius: 20px !important;
+        }
+
+        /* STATUS */
+
+        #roadmapList .roadmap-status {
+            display: inline-flex !important;
+            align-items: center !important;
+
+            padding: 8px 13px !important;
+            border-radius: 20px !important;
+
+            background: rgba(234,179,8,.12) !important;
+            border: 1px solid rgba(234,179,8,.2) !important;
+
+            color: #facc15 !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        /* RESOURCE LINKS */
+
+        #roadmapList .roadmap-resources {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 10px !important;
+            margin-top: 14px !important;
+        }
+
+        #roadmapList .roadmap-content .resource-link {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+
+            padding: 10px 14px !important;
+            border-radius: 8px !important;
+
+            background: rgba(45,212,191,.08) !important;
+            border: 1px solid rgba(45,212,191,.18) !important;
+
+            color: #5eead4 !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+
+            text-decoration: none !important;
+            transition: background .2s ease;
+        }
+
+        #roadmapList .roadmap-content .resource-link:hover {
+            background: rgba(45,212,191,.17) !important;
+            color: #99f6e4 !important;
+        }
+
+        /* CARD HOVER */
+
+        #roadmapList .roadmap-item:hover {
+            transform: translateY(-2px) !important;
+            border-color: #6553b8 !important;
+        }
+
+        /* FINAL STEP */
+
+        #roadmapList .final-roadmap-item {
+            background: linear-gradient(145deg, #14232a, #121923) !important;
+            border-color: rgba(45,212,191,.25) !important;
+        }
+
+        #roadmapList .final-roadmap-item .roadmap-marker {
+            background: linear-gradient(135deg, #0d9488, #2dd4bf) !important;
+            color: #062b29 !important;
+        }
+
+        /* EMPTY STATE */
+
+        .roadmap-empty {
+            text-align: center;
+            padding: 45px 25px;
+            border: 1px solid rgba(45,212,191,.2);
+            border-radius: 18px;
+            background: #151b25;
+        }
+
+        .roadmap-empty h3 {
+            color: #5eead4;
+            margin-bottom: 10px;
+        }
+
+        .roadmap-empty p {
+            color: #a5a9b8;
+            line-height: 1.7;
+        }
+
+        /* ACTION BUTTONS */
+
+        .roadmap-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 28px 0;
+        }
+
+        .roadmap-actions .btn-primary {
+            background: linear-gradient(110deg, #7656e9, #6879e9) !important;
+            color: #fff !important;
+            border: none !important;
+        }
+
+        .roadmap-actions .btn-outline {
+            background: rgba(255,255,255,.045) !important;
+            color: #f4f5fb !important;
+            border: 1px solid rgba(255,255,255,.15) !important;
+        }
+
+        .roadmap-actions .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+            .roadmap-section {
+                padding: 30px 0 55px;
+            }
+
+            .roadmap-container {
+                width: calc(100% - 28px);
+            }
+
+            .roadmap-heading {
+                padding: 24px 20px;
+            }
+
+            #roadmapList .roadmap-item {
+                gap: 13px !important;
+                padding: 18px !important;
+            }
+
+            #roadmapList .roadmap-marker {
+                flex-basis: 38px !important;
+                width: 38px !important;
+                min-width: 38px !important;
+                height: 38px !important;
+                min-height: 38px !important;
+                border-radius: 11px !important;
+                font-size: 14px !important;
+            }
+
+            #roadmapList .roadmap-content h3 {
+                font-size: 18px !important;
+            }
+
+            #roadmapList .roadmap-metrics {
+                grid-template-columns: 1fr !important;
+            }
+
+            #roadmapList .roadmap-metric {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 10px !important;
+            }
+
+            #roadmapList .roadmap-metric span {
+                margin: 0;
+            }
+
+            #roadmapList .roadmap-resources {
+                gap: 8px !important;
+            }
+
+            .roadmap-actions {
+                flex-direction: column;
+            }
+
+            .roadmap-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media(max-width: 360px) {
+            #roadmapList .roadmap-item {
+                gap: 10px !important;
+                padding: 14px !important;
+            }
+
+            #roadmapList .roadmap-marker {
+                flex-basis: 32px !important;
+                width: 32px !important;
+                min-width: 32px !important;
+                height: 32px !important;
+                min-height: 32px !important;
+                font-size: 12px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="container nav-content">
+
+            <a href="../index.html" class="logo">
+                Skill<span>Radar.</span>
+            </a>
+
+            <button
+                class="mobile-menu"
+                id="menuToggle"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="../index.html">Home</a>
+                <a href="careers.html">Careers</a>
+                <a href="assessment.html">Assessment</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="roadmap.html" class="active">Roadmap</a>
+                <a href="profile.html">Profile</a>
+                <a href="../index.html#how-it-works">How It Works</a>
+                <a href="about.html">About</a>
+
+                <div id="guestButtons">
+                    <button type="button" class="btn btn-outline" id="loginBtn">
+                        Login
+                    </button>
+
+                    <button type="button" class="btn btn-primary" id="registerBtn">
+                        Register →
+                    </button>
+                </div>
+
+                <div id="accountInfo">
+
+                    <a href="profile.html" class="account-profile-link">
+                        <span class="account-avatar" id="accountAvatar">U</span>
+                        <span id="accountName"></span>
+                    </a>
+
+                    <button type="button" class="btn btn-outline" id="logoutBtn">
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- LEARNING ROADMAP -->
+
+    <main class="roadmap-section">
+
+        <div class="roadmap-container">
+
+            <header class="roadmap-heading">
+                <div class="roadmap-eyebrow">
+                    Your personalized journey
+                </div>
+
+                <h1>My Learning Roadmap</h1>
+
+                <p id="roadmapCareer">
+                    Your personalized learning journey, based on your latest assessment.
+                </p>
+            </header>
+
+            <div id="roadmapList">
+                Generating your learning roadmap...
+            </div>
+
+            <div class="roadmap-actions">
+
+                <a href="dashboard.html" class="btn btn-primary">
+                    ← Back to Dashboard
+                </a>
+
+                <a href="profile.html" class="btn btn-outline">
+                    My Profile →
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/roadmap.js"></script>
+
+
+    <!-- NAVBAR FUNCTIONALITY -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const token = localStorage.getItem("token");
+            const savedUser = localStorage.getItem("user");
+
+            const guestButtons = document.getElementById("guestButtons");
+            const accountInfo = document.getElementById("accountInfo");
+
+            if (token && savedUser) {
+                try {
+                    const user = JSON.parse(savedUser);
+                    const name = user.full_name || user.name || "User";
+
+                    guestButtons.style.display = "none";
+                    accountInfo.style.display = "flex";
+
+                    document.getElementById("accountName").textContent =
+                        "Hi, " + name;
+
+                    document.getElementById("accountAvatar").textContent =
+                        name.charAt(0).toUpperCase();
+
+                } catch (error) {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+
+                    guestButtons.style.display = "flex";
+                    accountInfo.style.display = "none";
+                }
+
+            } else {
+                guestButtons.style.display = "flex";
+                accountInfo.style.display = "none";
+            }
+
+            // LOGIN
+            document.getElementById("loginBtn").addEventListener("click", function () {
+                window.location.href = "../index.html";
+            });
+
+            // REGISTER
+            document.getElementById("registerBtn").addEventListener("click", function () {
+                window.location.href = "../index.html";
+            });
+
+            // LOGOUT
+            document.getElementById("logoutBtn").addEventListener("click", function () {
+
+                if (
+                    window.api &&
+                    typeof window.api.clearSession === "function"
+                ) {
+                    window.api.clearSession();
+                } else {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+                }
+
+                window.location.href = "../index.html";
+            });
+
+            // MOBILE MENU
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener("click", function () {
+                    navLinks.classList.toggle("active");
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>

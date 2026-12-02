@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | SkillRadar</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <style>
+    .auth-wrap {
+      max-width: 480px;
+      margin: 55px auto;
+      padding: 28px;
+      background: var(--card, #fff);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px #0001;
+    }
+    .auth-wrap input {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .auth-tabs button { flex: 1; }
+    .auth-form[hidden] { display: none; }
+    #authMessage { margin-top: 14px; }
+  </style>
+<link rel="stylesheet" href="../css/polish.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="../index.html" class="logo">Skill<span>Radar.</span></a>
+    <nav class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="careers.html">Careers</a>
+    </nav>
+  </header>
+
+  <main class="auth-wrap">
+    <h1>Welcome to SkillRadar</h1>
+    <p>Sign in or create your student account.</p>
+
+    <div id="googleButton" style="margin: 16px 0;"></div>
+<p id="authMessage" style="color: #d33;"></p>
+
+    <div class="auth-tabs">
+      <button class="btn btn-primary" id="showLogin">Login</button>
+      <button class="btn btn-outline" id="showRegister">Register</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" class="auth-form" hidden>
+      <label>Full name</label>
+      <input name="full_name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Password (minimum 8 characters)</label>
+      <input type="password" name="password" minlength="8" required>
+
+      <button class="btn btn-primary" type="submit">Create account</button>
+    </form>
+
+    <p id="authMessage" role="status"></p>
+  </main>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

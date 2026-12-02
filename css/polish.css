@@ -1,0 +1,912 @@
+/* SkillRadar unified premium theme */
+:root{--sr-bg:#090b12;--sr-panel:#121624;--sr-panel2:#171c2c;--sr-text:#eef2ff;--sr-muted:#9ba6c3;--sr-violet:#a78bfa;--sr-cyan:#67e8f9;--sr-lime:#bef264;--sr-border:rgba(167,139,250,.22)}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(110,70,210,.18),transparent 35%),radial-gradient(ellipse at 90% 15%,rgba(20,180,190,.10),transparent 32%),var(--sr-bg)!important;color:var(--sr-text)!important}
+body :is(.container,.section,.section-heading,.dashboard-container,.auth-wrap){color:var(--sr-text)}
+body :is(.card,.dashboard-card,.dashboard-section,.assessment-item,.roadmap-item,.auth-wrap,.career-card,.career-item,.section .container){background:linear-gradient(145deg,var(--sr-panel),var(--sr-panel2))!important;color:var(--sr-text)!important;border:1px solid var(--sr-border)!important;box-shadow:0 18px 50px rgba(0,0,0,.24)!important;border-radius:18px}
+body :is(p,small,label,.muted){color:var(--sr-muted)} body :is(h1,h2,h3,h4,strong){color:var(--sr-text)}
+body :is(input,select,textarea){background:#0c1020!important;color:var(--sr-text)!important;border:1px solid var(--sr-border)!important;border-radius:12px!important}
+body :is(.btn,.dashboard-button){border-radius:12px!important;transition:transform .18s,filter .18s!important}body :is(.btn,.dashboard-button):hover{transform:translateY(-2px);filter:brightness(1.12)}
+body :is(.navbar,.dashboard-nav){background:rgba(9,11,18,.86)!important;border-bottom:1px solid var(--sr-border)!important;backdrop-filter:blur(16px)}
+body a{color:var(--sr-cyan)}body a:hover{color:var(--sr-violet)}
+/* === FINAL GLOBAL NAV + LEGIBILITY FIX === */
+.navbar,.dashboard-nav,.profile-nav{width:100%!important;height:72px!important;min-height:72px!important;box-sizing:border-box!important;margin:0!important;padding:0 5%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:20px!important;position:sticky!important;top:0!important;z-index:9999!important;background:rgba(9,11,18,.96)!important;border-bottom:1px solid rgba(167,139,250,.22)!important;backdrop-filter:blur(16px)!important}
+.navbar .container,.navbar .nav-content{height:72px!important;min-height:72px!important;padding:0!important;margin:0 auto!important;box-sizing:border-box!important}
+.dashboard-nav .brand,.profile-nav .brand,.navbar .logo{font-family:'Outfit','Space Grotesk',sans-serif!important;font-size:23px!important;font-weight:800!important;color:#f3f4f8!important;text-decoration:none!important;white-space:nowrap!important;flex-shrink:0!important}
+.dashboard-nav .brand:after,.profile-nav .brand:after{content:'.';color:#a78bfa}
+.navbar .nav-links,.dashboard-nav .nav-links,.profile-nav .links{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:25px!important;flex-wrap:nowrap!important;height:72px!important;margin:0!important;padding:0!important}
+.navbar .nav-links a,.dashboard-nav .nav-links a,.profile-nav .links a{display:inline-flex!important;align-items:center!important;height:72px!important;padding:0!important;color:#aeb2c2!important;text-decoration:none!important;font-size:13px!important;font-weight:600!important;white-space:nowrap!important}
+.navbar .nav-links a.active,.dashboard-nav .nav-links a.active,.profile-nav .links a.active{color:#fff!important;border-bottom:2px solid #67e8f9!important}
+.dashboard-nav .nav-links a:hover,.profile-nav .links a:hover,.navbar .nav-links a:hover{color:#a78bfa!important}
+/* keep interior pages dark; prevent old inline white cards */
+.profile-container,.dashboard-container{color:#eef2ff!important}
+.profile-container .profile-card,.profile-container section,.profile-container .card,.profile-container form,.dashboard-card,.dashboard-section{background:linear-gradient(145deg,#121624,#171c2c)!important;color:#eef2ff!important;border-color:rgba(167,139,250,.22)!important}
+.profile-container h1,.profile-container h2,.profile-container h3,.profile-container label,.dashboard-container h1,.dashboard-container h2,.dashboard-container h3{color:#eef2ff!important}
+.profile-container p,.dashboard-container p{color:#9ba6c3!important}
+@media(max-width:850px){.navbar,.dashboard-nav,.profile-nav{height:auto!important;min-height:72px!important;padding:12px 4%!important;flex-wrap:wrap!important}.navbar .nav-links,.dashboard-nav .nav-links,.profile-nav .links{height:auto!important;gap:12px!important;flex-wrap:wrap!important}.navbar .nav-links a,.dashboard-nav .nav-links a,.profile-nav .links a{height:auto!important}}
+
+/* SkillRadar unified navigation across every page */
+.navbar, .dashboard-nav, .profile-nav, .sr-universal-nav {width:100%!important;min-height:72px!important;height:72px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;background:#0b0b12!important;border-bottom:1px solid rgba(255,255,255,.08)!important;margin:0!important;padding:0!important;position:relative!important;z-index:1000!important;}
+.navbar .container,.dashboard-nav .container,.profile-nav .container{width:min(1100px,92%)!important;max-width:1100px!important;height:72px!important;margin:0 auto!important;padding:0!important;}
+.navbar .nav-content{width:min(1100px,92%)!important;max-width:1100px!important;height:72px!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important;}
+.navbar .logo,.sr-universal-nav .logo{font-size:23px!important;font-weight:800!important;white-space:nowrap!important;text-decoration:none!important;flex-shrink:0!important;}
+.navbar .nav-links,.dashboard-nav .nav-links,.profile-nav .links,.sr-universal-nav .nav-links{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:24px!important;height:72px!important;margin:0!important;padding:0!important;flex-wrap:nowrap!important;}
+.navbar .nav-links a,.dashboard-nav .nav-links a,.profile-nav .links a,.sr-universal-nav .nav-links a{font-size:13px!important;font-weight:600!important;white-space:nowrap!important;text-decoration:none!important;display:inline-flex!important;align-items:center!important;height:72px!important;padding:0!important;color:#a6a6b6!important;}
+.navbar .nav-links a.active,.dashboard-nav .nav-links a.active,.profile-nav .links a.active,.sr-universal-nav .nav-links a.active{color:#a78bfa!important;}
+.sr-universal-nav .container{width:min(1100px,92%)!important;max-width:1100px!important;height:72px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:auto!important;padding:0!important;}
+.sr-universal-nav .sr-logout{height:40px!important;padding:0 20px!important;background:#fff!important;color:#111!important;border-radius:12px!important;font-weight:700!important;border:0!important;}
+@media(max-width:900px){.navbar,.dashboard-nav,.profile-nav,.sr-universal-nav{height:auto!important;min-height:72px!important}.navbar .nav-content,.sr-universal-nav .container{height:auto!important;min-height:72px!important;flex-wrap:wrap!important}.navbar .nav-links,.dashboard-nav .nav-links,.profile-nav .links,.sr-universal-nav .nav-links{gap:12px!important;flex-wrap:wrap!important;height:auto!important}.navbar .nav-links a,.dashboard-nav .nav-links a,.profile-nav .links a,.sr-universal-nav .nav-links a{height:auto!important}}
+
+
+/* ===================================
+   SKILLRADAR HOME — DARK THEME FIX
+=================================== */
+
+body {
+    background: #090a11 !important;
+    color: #f4f5fb !important;
+}
+
+/* Fix the white/lavender hero background */
+.hero {
+    background:
+        radial-gradient(ellipse at 10% 15%, rgba(115, 75, 230, .15), transparent 42%),
+        radial-gradient(ellipse at 90% 30%, rgba(30, 190, 175, .09), transparent 40%),
+        #090a11 !important;
+    color: #f4f5fb !important;
+}
+
+/* Hero headings */
+.hero h1,
+.hero h2 {
+    color: #f4f5fb !important;
+}
+
+.hero h1 span,
+.hero .gradient-text {
+    background: linear-gradient(
+        90deg,
+        #a78bfa,
+        #7db9e9,
+        #5eead4
+    ) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+}
+
+/* Hero paragraph */
+.hero p,
+.hero-description {
+    color: #a5a9b8 !important;
+}
+
+/* Career intelligence label */
+.hero .kicker,
+.hero .hero-label {
+    color: #b3a2ff !important;
+}
+
+/* Skill analysis preview card */
+.preview-card,
+.hero-visual,
+#homeSkillPreview {
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.025)
+    ) !important;
+    color: #f4f5fb !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25) !important;
+}
+
+.preview-card h3,
+.hero-visual h3,
+#homeSkillPreview h3 {
+    color: #f4f5fb !important;
+}
+
+.preview-card p,
+.hero-visual p,
+#homeSkillPreview p {
+    color: #a5a9b8 !important;
+}
+
+/* Skill labels and percentages */
+.skill-info,
+.skill-info span {
+    color: #b6bac9 !important;
+}
+
+.track,
+.progress-track {
+    background: rgba(255,255,255,.09) !important;
+}
+
+.fill,
+.progress-fill {
+    background: linear-gradient(
+        90deg,
+        #7857e9,
+        #a78bfa
+    ) !important;
+}
+
+/* Match badge */
+.match-pill,
+.score {
+    color: #5eead4 !important;
+    background: rgba(94,234,212,.10) !important;
+}
+
+/* Buttons */
+.hero .btn-primary {
+    background: linear-gradient(110deg,#7656e9,#6579e9) !important;
+    color: #fff !important;
+}
+
+.hero .btn-outline {
+    background: rgba(255,255,255,.045) !important;
+    color: #f4f5fb !important;
+    border: 1px solid rgba(255,255,255,.13) !important;
+}
+
+/* All homepage sections */
+.section,
+.section-dark,
+.cta-section {
+    background-color: #090a11 !important;
+    color: #f4f5fb !important;
+}
+
+.section-heading h2,
+.feature-card h3,
+.cta-box h2 {
+    color: #f4f5fb !important;
+}
+
+.section-heading p,
+.feature-card p,
+.cta-box p {
+    color: #a5a9b8 !important;
+}
+
+.feature-card,
+.cta-box {
+    background-color: #14151f !important;
+    color: #f4f5fb !important;
+    border-color: rgba(255,255,255,.10) !important;
+}
+
+.footer {
+    background: #080910 !important;
+    color: #f4f5fb !important;
+}
+
+/* ===== UNIVERSAL SKILLRADAR NAVBAR ===== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(9, 9, 17, 0.97) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+    backdrop-filter: blur(18px);
+}
+
+.navbar .container {
+    max-width: 1140px;
+    margin: auto;
+}
+
+.nav-content {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .logo {
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 23px;
+    font-weight: 700;
+    color: #fff !important;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar .logo span {
+    color: #a78bfa !important;
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.navbar .nav-links > a {
+    color: #b9bbca !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    position: relative;
+    padding: 27px 0;
+}
+
+.navbar .nav-links > a:hover,
+.navbar .nav-links > a.active {
+    color: #a78bfa !important;
+}
+
+.navbar .nav-links > a.active::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background: #5eead4;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+#guestButtons,
+#accountInfo {
+    align-items: center;
+    gap: 10px;
+}
+
+#guestButtons {
+    display: none;
+}
+
+#accountInfo {
+    display: none;
+}
+
+.account-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.account-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #eeeaff;
+    color: #6555c7;
+    font-weight: 700;
+}
+
+#accountName {
+    color: #b9bbca !important;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#accountInfo .btn-outline {
+    background: transparent !important;
+    border: 1px solid rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    padding: 11px 22px;
+}
+
+@media(max-width: 1000px) {
+    .navbar .nav-links {
+        gap: 12px;
+    }
+
+    .navbar .nav-links > a {
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 768px) {
+    .nav-content {
+        min-height: 68px;
+    }
+
+    .navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #0d0e18 !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .navbar .nav-links.active {
+        display: flex;
+    }
+
+    .navbar .nav-links > a {
+        padding: 12px;
+    }
+
+    .navbar .nav-links > a.active::after {
+        display: none;
+    }
+
+    #accountInfo,
+    #guestButtons {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+}
+
+
+/* =========================================
+   SKILLRADAR - HOW IT WORKS SECTION FIX
+========================================= */
+
+#how-it-works {
+    padding: 75px 0 !important;
+    background: #090a11 !important;
+}
+
+#how-it-works .container {
+    max-width: 1120px !important;
+    width: calc(100% - 40px) !important;
+    margin: 0 auto !important;
+}
+
+/* Heading */
+
+#how-it-works .section-heading {
+    text-align: center !important;
+    max-width: 700px;
+    margin: 0 auto 35px !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#how-it-works .section-heading h2 {
+    color: #f5f3ff !important;
+    font-size: clamp(27px, 4vw, 36px) !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}
+
+#how-it-works .section-heading p {
+    color: #a5a9b8 !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+}
+
+/* Four evenly spaced cards */
+
+#how-it-works .steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    align-items: stretch !important;
+}
+
+/* Individual cards */
+
+#how-it-works .step-card {
+    min-width: 0 !important;
+    min-height: 190px !important;
+    box-sizing: border-box !important;
+    padding: 25px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+
+    background: #151724 !important;
+    border: 1px solid rgba(167,139,250,.17) !important;
+    border-radius: 19px !important;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.15) !important;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease !important;
+}
+
+#how-it-works .step-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(167,139,250,.55) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,.3) !important;
+}
+
+/* Number badge */
+
+#how-it-works .step-number {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 0 18px !important;
+
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+
+    background: linear-gradient(135deg,#7656e9,#a78bfa) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 5px 16px rgba(118,86,233,.25) !important;
+}
+
+/* Card headings */
+
+#how-it-works .step-card h3 {
+    color: #f5f3ff !important;
+    font-size: 17px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+    margin: 0 0 9px !important;
+}
+
+/* Card descriptions */
+
+#how-it-works .step-card p {
+    color: #aeb4c5 !important;
+    font-size: 13.5px !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    #how-it-works .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+    #how-it-works {
+        padding: 50px 0 !important;
+    }
+
+    #how-it-works .container {
+        width: calc(100% - 32px) !important;
+    }
+
+    #how-it-works .section-heading {
+        margin-bottom: 25px !important;
+    }
+
+    #how-it-works .steps-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    #how-it-works .step-card {
+        min-height: auto !important;
+        padding: 21px !important;
+    }
+}
+
+
+/* ==========================================
+   POPULAR CAREERS SECTION - LAYOUT FIX
+========================================== */
+
+.section:has(#homeCareers) {
+    background: #090a11 !important;
+    padding: 75px 0 !important;
+}
+
+.section:has(#homeCareers) > .container {
+    width: calc(100% - 40px) !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.section:has(#homeCareers) .section-heading {
+    text-align: center !important;
+    margin: 0 auto 35px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.section:has(#homeCareers) .section-heading h2,
+.section:has(.career-icon) .section-heading h2 {
+    color: #f5f3ff !important;
+    font-size: clamp(27px,4vw,36px) !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}
+
+.section:has(#homeCareers) .section-heading p,
+.section:has(.career-icon) .section-heading p {
+    color: #a5a9b8 !important;
+    font-size: 15px !important;
+}
+
+/* Career cards grid */
+
+#homeCareers {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 20px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Individual career cards */
+
+#homeCareers > * {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 25px !important;
+    border-radius: 19px !important;
+    background: #151724 !important;
+    border: 1px solid rgba(167,139,250,.20) !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16) !important;
+    transition: transform .25s ease, border-color .25s ease !important;
+}
+
+#homeCareers > *:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(167,139,250,.55) !important;
+}
+
+#homeCareers h3 {
+    color: #f5f3ff !important;
+}
+
+#homeCareers p {
+    color: #aeb4c5 !important;
+    line-height: 1.7 !important;
+}
+
+#homeCareers .career-icon {
+    margin-bottom: 15px !important;
+}
+
+#homeCareers .btn {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Explore all careers button */
+
+.section:has(#homeCareers) .container > div:last-child {
+    margin-top: 30px !important;
+    text-align: center !important;
+}
+
+/* ==========================================
+   WHY CHOOSE SKILLRADAR - LAYOUT FIX
+========================================== */
+
+.section:has(.career-icon) {
+    background: #090a11 !important;
+    padding: 75px 0 !important;
+}
+
+.section:has(.career-icon) > .container {
+    width: calc(100% - 40px) !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.section:has(.career-icon) .section-heading {
+    text-align: center !important;
+    margin: 0 auto 35px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Four feature cards */
+
+.section:has(.career-icon) .steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 20px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    align-items: stretch !important;
+}
+
+.section:has(.career-icon) .step-card {
+    min-width: 0 !important;
+    min-height: 190px !important;
+    box-sizing: border-box !important;
+    padding: 25px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+
+    background: #151724 !important;
+    border: 1px solid rgba(167,139,250,.17) !important;
+    border-radius: 19px !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,.16) !important;
+
+    transition: transform .25s ease,border-color .25s ease !important;
+}
+
+.section:has(.career-icon) .step-card:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(167,139,250,.55) !important;
+}
+
+.section:has(.career-icon) .career-icon {
+    font-size: 27px !important;
+    margin-bottom: 18px !important;
+}
+
+.section:has(.career-icon) .step-card h3 {
+    color: #f5f3ff !important;
+    font-size: 17px !important;
+    margin: 0 0 9px !important;
+}
+
+.section:has(.career-icon) .step-card p {
+    color: #aeb4c5 !important;
+    font-size: 13.5px !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media(max-width:900px) {
+    #homeCareers {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    }
+
+    .section:has(.career-icon) .steps-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media(max-width:550px) {
+    .section:has(#homeCareers),
+    .section:has(.career-icon) {
+        padding: 50px 0 !important;
+    }
+
+    .section:has(#homeCareers) > .container,
+    .section:has(.career-icon) > .container {
+        width: calc(100% - 32px) !important;
+    }
+
+    #homeCareers,
+    .section:has(.career-icon) .steps-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    #homeCareers > *,
+    .section:has(.career-icon) .step-card {
+        min-height: auto !important;
+        padding: 21px !important;
+    }
+}
+
+
+/* =========================================
+   FINAL HOW IT WORKS LAYOUT FIX
+========================================= */
+
+#how-it-works {
+    background: #090a11 !important;
+    padding: 75px 0 !important;
+}
+
+#how-it-works > .container {
+    width: calc(100% - 48px) !important;
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Heading */
+
+#how-it-works > .container > .section-heading {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    margin: 0 0 28px !important;
+    padding: 0 15px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#how-it-works .section-heading h2 {
+    color: #f5f3ff !important;
+    font-size: 36px !important;
+    margin: 0 0 12px !important;
+}
+
+#how-it-works .section-heading p {
+    color: #a5a9b8 !important;
+    margin: 0 !important;
+}
+
+/* Remove outer card-like styling from grid */
+
+#how-it-works > .container > .steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+
+    width: 100% !important;
+    box-sizing: border-box !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Individual cards */
+
+#how-it-works > .container > .steps-grid > .step-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 190px !important;
+    box-sizing: border-box !important;
+
+    margin: 0 !important;
+    padding: 25px !important;
+
+    background: #151724 !important;
+    border: 1px solid #303047 !important;
+    border-radius: 19px !important;
+
+    box-shadow: none !important;
+    transform: none;
+}
+
+#how-it-works > .container > .steps-grid > .step-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: #8068cb !important;
+}
+
+/* Number badges */
+
+#how-it-works .step-card .step-number {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 0 18px !important;
+
+    background: linear-gradient(135deg,#7656e9,#a78bfa) !important;
+    color: white !important;
+
+    border: none !important;
+    border-radius: 13px !important;
+
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+/* Card headings */
+
+#how-it-works > .container > .steps-grid > .step-card h3 {
+    color: #f5f3ff !important;
+    font-size: 17px !important;
+    font-weight: 750 !important;
+    line-height: 1.4 !important;
+    margin: 0 0 9px !important;
+}
+
+/* Card descriptions */
+
+#how-it-works > .container > .steps-grid > .step-card p {
+    color: #aeb4c5 !important;
+    font-size: 13.5px !important;
+    line-height: 1.7 !important;
+    margin: 0 !important;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    #how-it-works > .container > .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+    #how-it-works {
+        padding: 50px 0 !important;
+    }
+
+    #how-it-works > .container {
+        width: calc(100% - 32px) !important;
+    }
+
+    #how-it-works .section-heading h2 {
+        font-size: 28px !important;
+    }
+
+    #how-it-works > .container > .steps-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    #how-it-works > .container > .steps-grid > .step-card {
+        min-height: auto !important;
+        padding: 22px !important;
+    }
+}

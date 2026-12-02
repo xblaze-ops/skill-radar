@@ -1,0 +1,8 @@
+SkillRadar integrated update
+
+This package uses the approved latest homepage as index.html and copies its navbar structure to all inner pages. The objective assessment files from the previous build are retained.
+
+Keep your existing backend/.env file private: copy it into backend/ after extracting this ZIP. It is intentionally not included.
+
+Run: cd backend ; npm install ; npm run dev
+Open index.html with Live Server.

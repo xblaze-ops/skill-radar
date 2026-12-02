@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment | SkillRadar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/polish.css">
+
+    <style>
+        body {
+            background: #090a11 !important;
+            color: #f4f5fb !important;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR ACCOUNT */
+
+        #guestButtons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #accountInfo {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .account-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #6555c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        #accountName {
+            color: #b9bbca;
+            font-weight: 600;
+        }
+
+        /* ASSESSMENT */
+
+        .ass-wrap {
+            width: min(920px,92%);
+            margin: 38px auto 80px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .sr-pill {
+            color: #67e8f9;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+        }
+
+        .quiz-top h1 {
+            font-size: clamp(28px,4vw,40px);
+            color: #f5f3ff;
+            margin: 9px 0;
+        }
+
+        .quiz-top p {
+            color: #a5a9b8;
+            max-width: 620px;
+        }
+
+        .quiz-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .meta-chip {
+            padding: 10px 14px;
+            border: 1px solid rgba(167,139,250,.2);
+            border-radius: 12px;
+            background: #151624;
+            color: #c9c3e8;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        #quizTimer.urgent {
+            color: #fb7185;
+            border-color: rgba(251,113,133,.5);
+        }
+
+        .assessment-instructions {
+            margin: 22px 0;
+            padding: 14px 17px;
+            border: 1px solid rgba(94,234,212,.16);
+            background: rgba(94,234,212,.045);
+            border-radius: 13px;
+            color: #aeb6c8;
+            font-size: 13px;
+        }
+
+        .progress {
+            height: 8px;
+            background: #242b40;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 18px 0 24px;
+        }
+
+        .progress div {
+            height: 100%;
+            background: linear-gradient(90deg,#a78bfa,#67e8f9);
+            width: 0;
+            transition: width .3s;
+        }
+
+        .qcard {
+            padding: clamp(20px,4vw,32px);
+            border: 1px solid rgba(167,139,250,.22);
+            border-radius: 20px;
+            background: linear-gradient(145deg,#191a29,#11121d);
+            margin: 16px 0;
+            box-shadow: 0 18px 45px rgba(0,0,0,.2);
+        }
+
+        .question-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: #a78bfa;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        #questionStatus {
+            color: #8b91a5;
+            letter-spacing: 0;
+            font-weight: 600;
+        }
+
+        .qcard h2 {
+            font-size: clamp(19px,3vw,25px);
+            line-height: 1.45;
+            color: #f5f3ff;
+            margin-bottom: 22px;
+        }
+
+        .answer-options {
+            display: grid;
+            gap: 11px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 16px;
+            margin: 0;
+            border: 1px solid rgba(167,139,250,.17);
+            border-radius: 13px;
+            cursor: pointer;
+            background: #171c2c;
+            color: #dfe2ee;
+            transition: .18s;
+        }
+
+        .choice:hover {
+            border-color: #67e8f9;
+            background: #1c2234;
+        }
+
+        .choice.selected {
+            border-color: #9b83fa;
+            background: rgba(137,108,245,.14);
+            box-shadow: inset 0 0 0 1px rgba(167,139,250,.15);
+        }
+
+        .choice input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #282b40;
+            color: #c4b5fd;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .choice.selected .option-letter {
+            background: #8063ed;
+            color: #fff;
+        }
+
+        .question-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 20px 0 28px;
+            flex-wrap: wrap;
+        }
+
+        .question-dots {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 460px;
+        }
+
+        .question-dot {
+            width: 29px;
+            height: 29px;
+            border-radius: 9px;
+            border: 1px solid #34364c;
+            background: #141624;
+            color: #9298aa;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .question-dot.current {
+            border-color: #a78bfa;
+            color: #fff;
+            background: #5945b6;
+        }
+
+        .question-dot.answered {
+            border-color: #2b9f91;
+            color: #5eead4;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quiz-actions .btn-primary,
+        .question-navigation .btn-primary {
+            background: linear-gradient(110deg,#7656e9,#6879e9);
+            color: white;
+            border: 0;
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-card {
+            padding: clamp(22px,4vw,38px);
+            border: 1px solid rgba(167,139,250,.25);
+            border-radius: 22px;
+            background: linear-gradient(145deg,#191a29,#11121d);
+            text-align: center;
+        }
+
+        .result-orb {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 35% 30%,#a78bfa,#5b45bb);
+            box-shadow: 0 12px 35px rgba(118,86,233,.28);
+            font-size: 30px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .result-card h2 {
+            color: #f5f3ff;
+            margin: 10px 0;
+        }
+
+        .result-card > p {
+            color: #aeb4c5;
+            margin: 8px 0 20px;
+        }
+
+        .result-skill-list {
+            text-align: left;
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .result-skill {
+            padding: 13px;
+            background: #171c2c;
+            border: 1px solid rgba(167,139,250,.15);
+            border-radius: 12px;
+        }
+
+        .result-skill > div:first-child {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #e8e8f2;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .result-skill span {
+            color: #5eead4;
+            font-weight: 800;
+        }
+
+        .result-track {
+            height: 7px;
+            border-radius: 10px;
+            background: #2b3042;
+            overflow: hidden;
+        }
+
+        .result-track i {
+            height: 100%;
+            display: block;
+            background: linear-gradient(90deg,#7656e9,#5eead4);
+            border-radius: 10px;
+        }
+
+        .result-note {
+            font-size: 13px;
+            color: #9299ad !important;
+        }
+
+        @media(max-width:600px) {
+            .ass-wrap {
+                margin-top: 25px;
+            }
+
+            .result-skill-list {
+                grid-template-columns: 1fr;
+            }
+
+            .question-navigation {
+                justify-content: center;
+            }
+
+            .question-navigation > .btn {
+                flex: 1;
+            }
+
+            .question-dots {
+                order: 3;
+                flex-basis: 100%;
+            }
+
+            .quiz-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HOMEPAGE MATCHING NAVBAR -->
+
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="../index.html" class="logo">
+            Skill<span>Radar.</span>
+        </a>
+
+        <button class="mobile-menu"
+                id="menuToggle"
+                aria-label="Open menu">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="../index.html">Home</a>
+            <a href="careers.html">Careers</a>
+            <a href="assessment.html" class="active">Assessment</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="profile.html">Profile</a>
+            <a href="../index.html#how-it-works">How It Works</a>
+            <a href="about.html">About</a>
+
+            <div id="guestButtons">
+
+                <button class="btn btn-outline"
+                        id="loginBtn"
+                        type="button">
+                    Login
+                </button>
+
+                <button class="btn btn-primary"
+                        id="registerBtn"
+                        type="button">
+                    Register →
+                </button>
+
+            </div>
+
+            <div id="accountInfo">
+
+                <a href="profile.html" class="account-profile-link">
+                    <span class="account-avatar" id="accountAvatar">U</span>
+                    <span id="accountName"></span>
+                </a>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- ASSESSMENT CONTENT -->
+
+<main class="ass-wrap">
+
+    <header class="quiz-top">
+
+        <div>
+            <span class="sr-pill">OBJECTIVE SKILL TEST</span>
+
+            <h1 id="assessmentTitle">
+                Career knowledge assessment
+            </h1>
+
+            <p>
+                Answer multiple-choice questions based on practical
+                knowledge and situations related to each required skill.
+            </p>
+        </div>
+
+        <div class="quiz-meta">
+
+            <span class="meta-chip" id="quizCounter">
+                Preparing test…
+            </span>
+
+            <span class="meta-chip" id="quizTimer">
+                25:00
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <div class="assessment-instructions">
+        18 questions · 3 questions per skill · 25-minute time limit.
+        You can move between questions. Unanswered questions count
+        as incorrect when submitted.
+    </div>
+
+
+    <div class="progress">
+        <div id="progressFill"></div>
+    </div>
+
+
+    <div id="assessmentList">
+        <section class="qcard">
+            Loading your career-specific test…
+        </section>
+    </div>
+
+
+    <div class="quiz-actions">
+        <button class="btn btn-primary"
+                id="analyzeButton"
+                type="button">
+            Submit test →
+        </button>
+    </div>
+
+</main>
+
+
+<!-- ORIGINAL ASSESSMENT SCRIPTS: KEEP THESE -->
+
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/assessment.js"></script>
+
+
+<!-- NAVBAR FUNCTIONALITY -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // DISPLAY ACCOUNT INFORMATION
+
+    const token = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
+
+    const guestButtons = document.getElementById("guestButtons");
+    const accountInfo = document.getElementById("accountInfo");
+
+    if (token && savedUser) {
+
+        try {
+
+            const user = JSON.parse(savedUser);
+            const name = user.full_name || user.name || "User";
+
+            guestButtons.style.display = "none";
+            accountInfo.style.display = "flex";
+
+            document.getElementById("accountName").textContent =
+                "Hi, " + name;
+
+            document.getElementById("accountAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        } catch (error) {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            guestButtons.style.display = "flex";
+            accountInfo.style.display = "none";
+
+            console.warn("Unable to read user profile", error);
+
+        }
+
+    } else {
+
+        guestButtons.style.display = "flex";
+        accountInfo.style.display = "none";
+
+    }
+
+
+    // LOGIN BUTTON
+
+    document.getElementById("loginBtn").addEventListener("click", function () {
+        window.location.href = "../index.html";
+    });
+
+
+    // REGISTER BUTTON
+
+    document.getElementById("registerBtn").addEventListener("click", function () {
+        window.location.href = "../index.html";
+    });
+
+
+    // LOGOUT BUTTON
+
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+
+        if (window.api && typeof window.api.clearSession === "function") {
+
+            window.api.clearSession();
+
+        } else {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+        }
+
+        window.location.href = "../index.html";
+
+    });
+
+
+    // MOBILE MENU
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuToggle && navLinks) {
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+        });
+
+    }
+
+});
+</script>
+
+</body>
+</html>

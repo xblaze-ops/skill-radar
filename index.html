@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillRadar | Build Your Career</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/polish.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sr-bg: #090b12;
+            --sr-panel: #151725;
+            --sr-text: #f4f5fb;
+            --sr-muted: #a5a9b8;
+            --sr-violet: #a78bfa;
+            --sr-teal: #5eead4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background: var(--sr-bg);
+        }
+
+        body {
+            margin: 0;
+            background: #090b12 !important;
+            color: #f4f5fb !important;
+            font-family: 'DM Sans', sans-serif !important;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(9,11,18,.96) !important;
+            border-bottom: 1px solid rgba(255,255,255,.10) !important;
+            backdrop-filter: blur(18px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            min-height: 76px;
+        }
+
+        .navbar .logo {
+            font-family: 'Space Grotesk', sans-serif !important;
+            color: #f4f5fb !important;
+            font-weight: 700;
+        }
+
+        .navbar .logo span {
+            color: #a78bfa !important;
+        }
+
+        .navbar .nav-links a {
+            color: #b9bbca !important;
+        }
+
+        .navbar .nav-links a:hover,
+        .navbar .nav-links a.active {
+            color: #a78bfa !important;
+        }
+
+        #guestButtons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #accountInfo {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .account-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #6555c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        #accountName {
+            font-weight: 600;
+            color: #b9bbca !important;
+        }
+
+        /* BUTTONS */
+
+        .btn-primary {
+            background: linear-gradient(110deg,#7859ed,#5f77e8) !important;
+            border: 1px solid rgba(167,139,250,.4) !important;
+            color: white !important;
+            border-radius: 13px !important;
+            transition: .2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,.045) !important;
+            border: 1px solid rgba(255,255,255,.13) !important;
+            color: #d5d7e0 !important;
+            border-radius: 13px !important;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: #090b12 !important;
+            color: #f4f5fb !important;
+            padding: 80px 0 !important;
+        }
+
+        .hero h1,
+        .hero h2,
+        .hero h3 {
+            color: #f4f5fb !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg,#a78bfa,#5eead4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: #a5a9b8 !important;
+            line-height: 1.75;
+        }
+
+        .hero-label {
+            color: #a78bfa !important;
+            background: rgba(167,139,250,.12) !important;
+        }
+
+        .hero-visual {
+            background: #151725 !important;
+            border: 1px solid rgba(255,255,255,.10) !important;
+            border-radius: 22px !important;
+            color: #f4f5fb !important;
+            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+            padding: 26px !important;
+        }
+
+        .hero-visual h3,
+        .hero-visual p {
+            color: #f4f5fb !important;
+        }
+
+        .hero-visual .skill-info,
+        .hero-visual .skill-info span {
+            color: #c4c6d2 !important;
+        }
+
+        .progress-track {
+            background: #292c3b !important;
+            border-radius: 20px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg,#7859ed,#5eead4) !important;
+            border-radius: 20px;
+        }
+
+        .score {
+            background: rgba(94,234,212,.12) !important;
+            color: #5eead4 !important;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            background: #090b12 !important;
+            color: #f4f5fb !important;
+            padding: 75px 0 !important;
+        }
+
+        .section[style] {
+            background: #090b12 !important;
+        }
+
+        .section-heading h2 {
+            color: #f4f5fb !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+
+        .section-heading p {
+            color: #a5a9b8 !important;
+        }
+
+        .step-card,
+        .career-card,
+        .careers-grid > * {
+            background: #151725 !important;
+            border: 1px solid rgba(255,255,255,.10) !important;
+            border-radius: 18px !important;
+            color: #f4f5fb !important;
+            transition: .2s;
+        }
+
+        .step-card:hover,
+        .career-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(167,139,250,.4) !important;
+        }
+
+        .step-card h3 {
+            color: #f4f5fb !important;
+        }
+
+        .step-card p {
+            color: #a5a9b8 !important;
+        }
+
+        .step-number,
+        .career-icon {
+            color: #a78bfa !important;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #070910 !important;
+            color: #f4f5fb !important;
+            border-top: 1px solid rgba(255,255,255,.08);
+            padding: 35px 0 !important;
+        }
+
+        .footer p {
+            color: #a5a9b8 !important;
+        }
+
+        /* AUTH MODAL */
+
+        .auth-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5,6,15,.82);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-box {
+            background: #151725 !important;
+            color: #f4f5fb !important;
+            width: 100%;
+            max-width: 430px;
+            padding: 32px;
+            border-radius: 18px !important;
+            position: relative;
+            border: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 15px 50px rgba(0,0,0,.4);
+        }
+
+        .auth-box h2 {
+            color: #f4f5fb !important;
+        }
+
+        .auth-box p,
+        .auth-box label {
+            color: #c4c6d2 !important;
+        }
+
+        .auth-close {
+            position: absolute;
+            right: 18px;
+            top: 12px;
+            border: none;
+            background: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .auth-tabs button {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .auth-box label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            background: #090b12 !important;
+            color: white !important;
+            border: 1px solid rgba(255,255,255,.14) !important;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .auth-box form button {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .auth-box form[hidden] {
+            display: none;
+        }
+
+        #authMessage {
+            margin-top: 15px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .auth-message-error {
+            color: #f87171 !important;
+        }
+
+        .auth-message-success {
+            color: #5eead4 !important;
+        }
+
+        #homeGoogleButton {
+            display: flex;
+            justify-content: center;
+            margin: 18px 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .hero {
+                padding: 55px 0 !important;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .navbar .nav-links {
+                background: #10121c !important;
+            }
+
+            #accountInfo {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .auth-box {
+                padding: 24px 18px;
+            }
+
+            .hero h1 {
+                font-size: 42px !important;
+            }
+
+            .section {
+                padding: 55px 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="index.html" class="logo">
+            Skill<span>Radar.</span>
+        </a>
+
+        <button class="mobile-menu"
+                id="menuToggle"
+                aria-label="Open menu">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="index.html" class="active">Home</a>
+            <a href="pages/careers.html">Careers</a>
+            <a href="pages/assessment.html">Assessment</a>
+            <a href="pages/dashboard.html">Dashboard</a>
+            <a href="pages/roadmap.html">Roadmap</a>
+            <a href="pages/profile.html">Profile</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="pages/about.html">About</a>
+
+            <div id="guestButtons">
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="loginBtn">
+                    Login
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="registerBtn">
+                    Register →
+                </button>
+
+            </div>
+
+            <div id="accountInfo">
+
+                <a href="pages/profile.html"
+                   class="account-profile-link"
+                   aria-label="Open your SkillRadar profile">
+
+                    <span class="account-avatar" id="accountAvatar">U</span>
+
+                    <span id="accountName"></span>
+
+                </a>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<header class="hero">
+    <div class="container hero-grid">
+
+        <div>
+
+            <span class="hero-label">
+                YOUR CAREER JOURNEY STARTS HERE
+            </span>
+
+            <h1>
+                Know Your Skills.<br>
+                Discover Your <span>Gap.</span><br>
+                Build Your Career.
+            </h1>
+
+            <p>
+                SkillRadar helps students understand the skills
+                required for their dream career, identify what
+                they are missing, and discover what to learn next.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="startAssessmentBtn">
+                    Find Your Skill Gap →
+                </button>
+
+                <a href="#how-it-works" class="btn btn-outline">
+                    Explore More
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DYNAMIC SKILL ANALYSIS -->
+        <div class="hero-visual" id="homeSkillPreview">
+
+            <div class="visual-heading">
+
+                <h3 id="homePreviewTitle">
+                    Your Career Skill Analysis
+                </h3>
+
+                <span class="score" id="homeMatchScore">
+                    Loading...
+                </span>
+
+            </div>
+
+            <p id="homePreviewMessage"
+               style="margin:12px 0;">
+                Loading your assessment...
+            </p>
+
+            <div id="homeSkillRows"></div>
+
+            <a href="pages/dashboard.html"
+               id="homeDashboardLink"
+               class="btn btn-primary"
+               style="display:none;margin-top:18px;">
+                View My Dashboard →
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>How SkillRadar Works</h2>
+
+            <p>
+                Four simple steps to understand your career readiness.
+            </p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>Choose Your Career</h3>
+                <p>Select the career path you want to pursue.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>Assess Your Skills</h3>
+                <p>Enter your current proficiency in each skill.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>Discover Your Gaps</h3>
+                <p>Compare your skills with career requirements.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <h3>Follow Your Roadmap</h3>
+                <p>Find out what to learn and improve next.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- POPULAR CAREERS -->
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Explore Popular Careers</h2>
+            <p>Discover the skills needed for your future career.</p>
+        </div>
+
+        <div class="careers-grid" id="homeCareers"></div>
+
+        <div style="text-align:center;margin-top:35px;">
+
+            <a href="pages/careers.html" class="btn btn-primary">
+                Explore All Careers →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WHY CHOOSE SKILLRADAR -->
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Why Choose SkillRadar?</h2>
+            <p>Turn your career goals into a clear learning journey.</p>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <div class="career-icon">🎯</div>
+                <h3>Clear Direction</h3>
+                <p>Understand exactly what your target career requires.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="career-icon">📊</div>
+                <h3>Skill Analysis</h3>
+                <p>Identify your strengths and areas for improvement.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="career-icon">🚀</div>
+                <h3>Better Planning</h3>
+                <p>Prioritize the skills that need your attention.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="career-icon">🗺️</div>
+                <h3>Learning Roadmap</h3>
+                <p>Follow a structured path towards your career goals.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container">
+
+        <h2 class="logo" style="color:white;">
+            SkillRadar.
+        </h2>
+
+        <p>
+            Know Your Skills. Discover Your Gap. Build Your Career.
+        </p>
+
+        <p>© 2026 SkillRadar | Academic Project</p>
+
+    </div>
+
+</footer>
+
+
+<!-- LOGIN AND REGISTER POPUP -->
+<div class="auth-modal" id="authModal">
+
+    <div class="auth-box">
+
+        <button class="auth-close"
+                id="closeAuth"
+                type="button">
+            &times;
+        </button>
+
+        <h2>Welcome to SkillRadar</h2>
+
+        <p>Build your career with the right skills.</p>
+
+        <!-- GOOGLE SIGN-IN -->
+        <div id="homeGoogleButton"></div>
+
+        <p style="text-align:center;margin:10px 0;">
+            OR CONTINUE WITH EMAIL
+        </p>
+
+        <div class="auth-tabs">
+
+            <button class="btn btn-primary"
+                    id="modalLoginTab"
+                    type="button">
+                Login
+            </button>
+
+            <button class="btn btn-outline"
+                    id="modalRegisterTab"
+                    type="button">
+                Register
+            </button>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="modalLoginForm">
+
+            <label for="loginEmail">Email</label>
+
+            <input type="email"
+                   id="loginEmail"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="loginPassword">Password</label>
+
+            <input type="password"
+                   id="loginPassword"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+            <button class="btn btn-primary" type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="modalRegisterForm" hidden>
+
+            <label for="registerName">Full Name</label>
+
+            <input type="text"
+                   id="registerName"
+                   name="full_name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <label for="registerEmail">Email</label>
+
+            <input type="email"
+                   id="registerEmail"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="registerPassword">Password</label>
+
+            <input type="password"
+                   id="registerPassword"
+                   name="password"
+                   placeholder="Create a password"
+                   minlength="8"
+                   required>
+
+            <button class="btn btn-primary" type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="authMessage" role="status"></p>
+
+    </div>
+</div>
+
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/mock-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/config.js"></script>
+
+<script>
+
+const API_URL = "http://localhost:5000/api";
+
+const modal = document.getElementById("authModal");
+const message = document.getElementById("authMessage");
+
+const loginForm = document.getElementById("modalLoginForm");
+const registerForm = document.getElementById("modalRegisterForm");
+
+
+// UPDATE ACCOUNT DISPLAY
+function updateAccountDisplay() {
+
+    const token = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
+
+    const guestButtons = document.getElementById("guestButtons");
+    const accountInfo = document.getElementById("accountInfo");
+
+    if (token && savedUser) {
+
+        try {
+
+            const user = JSON.parse(savedUser);
+            const name = user.full_name || user.name || "User";
+
+            guestButtons.style.display = "none";
+            accountInfo.style.display = "flex";
+
+            document.getElementById("accountName").textContent =
+                "Hi, " + name;
+
+            document.getElementById("accountAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        } catch (error) {
+
+            localStorage.removeItem("user");
+            localStorage.removeItem("token");
+
+            guestButtons.style.display = "flex";
+            accountInfo.style.display = "none";
+
+        }
+
+    } else {
+
+        guestButtons.style.display = "flex";
+        accountInfo.style.display = "none";
+
+    }
+}
+
+
+// OPEN LOGIN OR REGISTER POPUP
+function openAuth(type) {
+
+    modal.classList.add("active");
+    showAuthForm(type);
+
+}
+
+
+// SWITCH LOGIN AND REGISTER
+function showAuthForm(type) {
+
+    const isLogin = type === "login";
+
+    loginForm.hidden = !isLogin;
+    registerForm.hidden = isLogin;
+
+    document.getElementById("modalLoginTab").className =
+        isLogin ? "btn btn-primary" : "btn btn-outline";
+
+    document.getElementById("modalRegisterTab").className =
+        isLogin ? "btn btn-outline" : "btn btn-primary";
+
+    message.textContent = "";
+    message.className = "";
+
+}
+
+
+// LOGIN BUTTON
+document.getElementById("loginBtn").addEventListener("click", () => {
+    openAuth("login");
+});
+
+
+// REGISTER BUTTON
+document.getElementById("registerBtn").addEventListener("click", () => {
+    openAuth("register");
+});
+
+
+// FIND YOUR SKILL GAP BUTTON
+document.getElementById("startAssessmentBtn").addEventListener("click", () => {
+
+    if (localStorage.getItem("token")) {
+
+        window.location.href = "pages/careers.html";
+
+    } else {
+
+        openAuth("register");
+
+    }
+
+});
+
+
+// CLOSE POPUP
+document.getElementById("closeAuth").addEventListener("click", () => {
+
+    modal.classList.remove("active");
+
+});
+
+
+// CLOSE POPUP WHEN CLICKING OUTSIDE
+modal.addEventListener("click", event => {
+
+    if (event.target === modal) {
+        modal.classList.remove("active");
+    }
+
+});
+
+
+// LOGIN TAB
+document.getElementById("modalLoginTab").addEventListener("click", () => {
+    showAuthForm("login");
+});
+
+
+// REGISTER TAB
+document.getElementById("modalRegisterTab").addEventListener("click", () => {
+    showAuthForm("register");
+});
+
+
+// EMAIL LOGIN
+loginForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    message.textContent =
+        "Please use Google Sign-In. Email/password login is not configured yet.";
+
+    message.className = "auth-message-error";
+
+});
+
+
+// EMAIL REGISTRATION
+registerForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    message.textContent =
+        "Please use Google Sign-In. Email/password registration is not configured yet.";
+
+    message.className = "auth-message-error";
+
+});
+
+
+// LOGOUT
+document.getElementById("logoutBtn").addEventListener("click", () => {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.href = "index.html";
+
+});
+
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (menuToggle && navLinks) {
+
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+}
+
+
+// LOAD REAL ASSESSMENT DATA
+async function loadHomeAssessment() {
+
+    const token = localStorage.getItem("token");
+
+    const title = document.getElementById("homePreviewTitle");
+    const score = document.getElementById("homeMatchScore");
+    const previewMessage = document.getElementById("homePreviewMessage");
+    const rows = document.getElementById("homeSkillRows");
+    const dashboardLink = document.getElementById("homeDashboardLink");
+
+    if (!token) {
+
+        title.textContent = "Your Career Skill Analysis";
+
+        score.textContent = "Personalized analysis";
+
+        previewMessage.textContent =
+            "Sign in and complete a skill assessment to see your personal results here.";
+
+        rows.innerHTML = "";
+
+        dashboardLink.style.display = "none";
+
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(`${API_URL}/dashboard`, {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load assessment.");
+        }
+
+        if (!data.assessment) {
+
+            title.textContent = "Your Career Skill Analysis";
+
+            score.textContent = "Not assessed yet";
+
+            previewMessage.textContent =
+                "Choose a career and complete your first skill assessment to see your personal results.";
+
+            rows.innerHTML = "";
+
+            dashboardLink.style.display = "none";
+
+            return;
+
+        }
+
+        const skills = Array.isArray(data.skills) ? data.skills : [];
+
+        const summary = data.summary || {};
+
+        const total = Number(summary.totalSkills || skills.length || 0);
+
+        const strong = Number(summary.strongSkills || 0);
+
+        const match = total
+            ? Math.round((strong / total) * 100)
+            : 0;
+
+        title.textContent =
+            `${data.assessment.career_name || "Your"} Skill Analysis`;
+
+        score.textContent = `${match}% Match`;
+
+        previewMessage.textContent =
+            `${strong} of ${total} skills currently meet the target level.`;
+
+        rows.innerHTML = "";
+
+        skills.slice(0, 6).forEach(skill => {
+
+            const current = Math.max(
+                0,
+                Math.min(100, Number(skill.current_level) || 0)
+            );
+
+            const required = Math.max(
+                0,
+                Math.min(100, Number(skill.required_level) || 0)
+            );
+
+            const row = document.createElement("div");
+
+            row.className = "skill-row";
+
+            const info = document.createElement("div");
+
+            info.className = "skill-info";
+
+            const name = document.createElement("span");
+
+            name.textContent = skill.skill_name || "Skill";
+
+            const value = document.createElement("span");
+
+            value.textContent = `${current}% / ${required}%`;
+
+            info.append(name, value);
+
+            const track = document.createElement("div");
+
+            track.className = "progress-track";
+
+            const fill = document.createElement("div");
+
+            fill.className = "progress-fill";
+
+            fill.style.width = `${current}%`;
+
+            track.appendChild(fill);
+
+            row.append(info, track);
+
+            rows.appendChild(row);
+
+        });
+
+        dashboardLink.style.display = "inline-flex";
+
+    } catch (error) {
+
+        console.error("Homepage assessment error:", error);
+
+        score.textContent = "Unavailable";
+
+        previewMessage.textContent =
+            "Unable to load your assessment. Please check your Dashboard.";
+
+        dashboardLink.style.display = "inline-flex";
+
+    }
+
+}
+
+
+// GOOGLE SIGN-IN
+function loadHomeGoogleSignIn() {
+
+    if (
+        typeof GOOGLE_CLIENT_ID === "undefined" ||
+        !GOOGLE_CLIENT_ID ||
+        GOOGLE_CLIENT_ID.startsWith("YOUR_")
+    ) {
+
+        console.error("Google Client ID missing in js/config.js");
+
+        return;
+
+    }
+
+    const script = document.createElement("script");
+
+    script.src = "https://accounts.google.com/gsi/client";
+
+    script.async = true;
+
+    script.defer = true;
+
+    script.onload = () => {
+
+        google.accounts.id.initialize({
+
+            client_id: GOOGLE_CLIENT_ID,
+
+            callback: async googleResponse => {
+
+                try {
+
+                    message.textContent = "Signing in with Google...";
+
+                    message.className = "auth-message-success";
+
+                    const response = await fetch(`${API_URL}/auth/google`, {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            credential: googleResponse.credential
+                        })
+
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok || !result.token) {
+
+                        throw new Error(
+                            result.message || "Google sign-in failed."
+                        );
+
+                    }
+
+                    localStorage.setItem("token", result.token);
+
+                    localStorage.setItem(
+                        "user",
+                        JSON.stringify(result.user)
+                    );
+
+                    updateAccountDisplay();
+
+                    modal.classList.remove("active");
+
+                    await loadHomeAssessment();
+
+                } catch (error) {
+
+                    message.textContent = error.message;
+
+                    message.className = "auth-message-error";
+
+                }
+
+            }
+
+        });
+
+        const buttonHost = document.getElementById("homeGoogleButton");
+
+        if (buttonHost) {
+
+            google.accounts.id.renderButton(buttonHost, {
+
+                theme: "outline",
+                size: "large",
+                shape: "pill",
+                text: "continue_with",
+                width: 300
+
+            });
+
+        }
+
+    };
+
+    script.onerror = () => {
+
+        message.textContent =
+            "Google Sign-In could not load. Check your internet connection.";
+
+        message.className = "auth-message-error";
+
+    };
+
+    document.head.appendChild(script);
+
+}
+
+
+// INITIALIZE HOMEPAGE
+updateAccountDisplay();
+
+loadHomeAssessment();
+
+loadHomeGoogleSignIn();
+
+</script>
+
+</body>
+</html>

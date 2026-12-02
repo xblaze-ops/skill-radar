@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About SkillRadar</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/polish.css">
+
+    <style>
+        #guestButtons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #accountInfo {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .account-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .account-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #eeeaff;
+            color: #6555c7;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        #accountName {
+            font-weight: 600;
+            color: #b9bbca;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SAME NAVBAR AS HOMEPAGE -->
+<nav class="navbar">
+    <div class="container nav-content">
+
+        <a href="../index.html" class="logo">
+            Skill<span>Radar.</span>
+        </a>
+
+        <button class="mobile-menu"
+                id="menuToggle"
+                aria-label="Open menu">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="../index.html">Home</a>
+            <a href="careers.html">Careers</a>
+            <a href="assessment.html">Assessment</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="profile.html">Profile</a>
+            <a href="../index.html#how-it-works">How It Works</a>
+            <a href="about.html" class="active">About</a>
+
+            <div id="guestButtons">
+                <button type="button"
+                        class="btn btn-outline"
+                        id="loginBtn">
+                    Login
+                </button>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        id="registerBtn">
+                    Register →
+                </button>
+            </div>
+
+            <div id="accountInfo">
+                <a href="profile.html" class="account-profile-link">
+                    <span class="account-avatar" id="accountAvatar">U</span>
+                    <span id="accountName"></span>
+                </a>
+
+                <button type="button"
+                        class="btn btn-outline"
+                        id="logoutBtn">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<header class="page-header">
+    <div class="container">
+        <h1>About SkillRadar</h1>
+        <p>Helping students turn career goals into achievable learning plans.</p>
+    </div>
+</header>
+
+<main class="page-content">
+    <div class="container">
+
+        <div class="card" style="margin-bottom:25px;">
+            <h2>What is SkillRadar?</h2>
+
+            <p style="color:var(--muted);margin-top:15px;">
+                SkillRadar is a career skill-gap analysis platform
+                designed to help students understand the skills
+                required for their desired career. It compares
+                current skill levels with career requirements,
+                identifies areas for improvement, and provides
+                a structured learning roadmap.
+            </p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="info-card">
+                <h3>🎯 Problem We Solve</h3>
+                <p>
+                    Students often know their desired career but
+                    lack clarity about the skills required and
+                    which areas they need to improve.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>💡 Our Solution</h3>
+                <p>
+                    SkillRadar provides career-specific skill
+                    assessment, visual gap analysis and a
+                    structured learning roadmap.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>👥 Target Users</h3>
+                <p>
+                    College students, fresh graduates and
+                    individuals exploring their career paths.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>🚀 Our Objectives</h3>
+                <p>
+                    Help students identify skill gaps, understand
+                    career requirements and plan their learning
+                    journey effectively.
+                </p>
+            </div>
+
+        </div>
+
+        <section class="card" style="margin-top:25px;">
+            <h2>Future Scope</h2>
+
+            <p style="color:var(--muted);margin:12px 0 20px;">
+                The platform can be expanded with advanced
+                full-stack and AI-based features in future phases.
+            </p>
+
+            <div class="skill-tags">
+                <span class="skill-tag">AI Recommendations</span>
+                <span class="skill-tag">Resume Analysis</span>
+                <span class="skill-tag">User Authentication</span>
+                <span class="skill-tag">Progress Tracking</span>
+                <span class="skill-tag">Learning Resources</span>
+                <span class="skill-tag">Job Recommendations</span>
+            </div>
+        </section>
+
+        <div class="notice" style="margin-top:25px;">
+            <strong>Phase 1 Scope:</strong> This version is a
+            frontend prototype using HTML, CSS, JavaScript and
+            mock data. Backend and database integration are
+            planned for future phases.
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <h2>SkillRadar.</h2>
+        <p>Know Your Skills. Discover Your Gap. Build Your Career.</p>
+    </div>
+</footer>
+
+<script src="../js/app.js"></script>
+<script src="../js/api.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ACCOUNT DISPLAY
+    const token = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
+
+    const guestButtons = document.getElementById("guestButtons");
+    const accountInfo = document.getElementById("accountInfo");
+
+    if (token && savedUser) {
+        try {
+            const user = JSON.parse(savedUser);
+            const name = user.full_name || user.name || "User";
+
+            guestButtons.style.display = "none";
+            accountInfo.style.display = "flex";
+
+            document.getElementById("accountName").textContent =
+                "Hi, " + name;
+
+            document.getElementById("accountAvatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        } catch (error) {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            guestButtons.style.display = "flex";
+            accountInfo.style.display = "none";
+        }
+    } else {
+        guestButtons.style.display = "flex";
+        accountInfo.style.display = "none";
+    }
+
+    // ACTIVE NAV LINK
+    document.querySelectorAll(".nav-links > a").forEach(link => {
+        if (link.getAttribute("href") === "about.html") {
+            link.classList.add("active");
+        }
+    });
+
+    // LOGIN AND REGISTER
+    document.getElementById("loginBtn").addEventListener("click", () => {
+        window.location.href = "../index.html";
+    });
+
+    document.getElementById("registerBtn").addEventListener("click", () => {
+        window.location.href = "../index.html";
+    });
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+        if (window.api && typeof window.api.clearSession === "function") {
+            window.api.clearSession();
+        } else {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+        }
+
+        window.location.href = "../index.html";
+    });
+
+    // MOBILE MENU
+    document.getElementById("menuToggle").addEventListener("click", () => {
+        document.getElementById("navLinks").classList.toggle("active");
+    });
+
+});
+</script>
+
+</body>
+</html>
